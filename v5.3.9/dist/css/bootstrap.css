@@ -7424,6 +7424,29 @@ html.bootstra-loading body {
     visibility: visible;
   }
 }
+.bootstra-typing {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: top;
+  animation: bootstra-typing calc(var(--bootstra-chars, 24) * 40ms) steps(var(--bootstra-chars, 24), end) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bootstra-typing {
+    animation: none;
+  }
+}
+
+@keyframes bootstra-typing {
+  from {
+    -webkit-clip-path: inset(-1em 100% -1em -1em);
+    clip-path: inset(-1em 100% -1em -1em);
+  }
+  to {
+    -webkit-clip-path: inset(-1em 0 -1em -1em);
+    clip-path: inset(-1em 0 -1em -1em);
+  }
+}
 .bootstra-cursor {
   position: absolute;
   z-index: 20000;

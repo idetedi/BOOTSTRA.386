@@ -4,11 +4,14 @@
  *
  * Settings go in a global `_386` object declared before this script:
  *
- *   _386 = { fastLoad: false, onePass: false, speedFactor: 1.0 }
+ *   _386 = { fastLoad: false, onePass: false, speedFactor: 1.0,
+ *            oncePerSession: false }
  *
- *   fastLoad     skip the animation entirely
- *   onePass      skip the second, cursor only, pass
- *   speedFactor  higher is faster
+ *   fastLoad        skip the animation entirely
+ *   onePass         skip the second, cursor only, pass
+ *   speedFactor     higher is faster
+ *   oncePerSession  animate only the first page of the browser session
+ *                   (remembered in sessionStorage, per site)
  *
  * For the full screen paint-in the page has to start out hidden. Put this
  * in the <head>:
@@ -21,6 +24,17 @@
  * still works, but leaves the page blank when this script does not run.
  *
  * Without either, only the cursor fly-by runs.
+ *
+ * With oncePerSession, add the class only on the first page of the
+ * session so later pages show at once:
+ *
+ *   <script>try { if (sessionStorage.getItem('bootstra386-seen') !== '1')
+ *     document.documentElement.classList.add('bootstra-loading') }
+ *   catch (e) { document.documentElement.classList.add('bootstra-loading') }</script>
+ *
+ * One line text with the class bootstra-typing (a title, a prompt) is
+ * typed in one character at a time; this script tells the css how many
+ * characters there are.
  */
 (function () {
   'use strict'
@@ -96,16 +110,48 @@
     document.documentElement.classList.remove('bootstra-loading')
   }
 
+  // oncePerSession: sessionStorage remembers that the paint-in was shown.
+  // Storage can throw (some private modes); then we simply animate.
+  var SEEN = 'bootstra386-seen'
+
+  function seen() {
+    try {
+      return window.sessionStorage.getItem(SEEN) === '1'
+    } catch (e) {
+      return false
+    }
+  }
+
+  function markSeen() {
+    try {
+      window.sessionStorage.setItem(SEEN, '1')
+    } catch (e) {}
+  }
+
+  // .bootstra-typing uncovers its text one step at a time. Give the css
+  // the number of characters so that every step is exactly one cell.
+  _386.typing = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.bootstra-typing'), function (el) {
+      if (!el.style.getPropertyValue('--bootstra-chars')) {
+        el.style.setProperty('--bootstra-chars', Math.max(1, el.textContent.replace(/\s+/g, ' ').trim().length))
+      }
+    })
+  }
+
   // The loading animation: paint the page in from the bottom right the
   // way a slow video card would, then fly a cursor over it.
   function loading() {
     var body = document.body
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (_386.fastLoad || reduced) {
+    if (_386.fastLoad || reduced || (_386.oncePerSession && seen())) {
       body.style.visibility = 'visible'
       ready()
       return
+    }
+
+    if (_386.oncePerSession) {
+      markSeen()
     }
 
     var onePass = _386.onePass
@@ -189,8 +235,15 @@
 
   _386.loading = loading
 
+  // Elements above this script are already parsed: count them now, before
+  // the first paint if possible, and again once the whole page is in.
+  _386.typing()
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loading)
+    document.addEventListener('DOMContentLoaded', function () {
+      _386.typing()
+      loading()
+    })
   } else {
     loading()
   }
