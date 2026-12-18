@@ -7414,6 +7414,16 @@ textarea.form-control:disabled, textarea.form-control[readonly], textarea.form-c
   color: #ffffff;
 }
 
+html.bootstra-loading body {
+  visibility: hidden;
+  animation: bootstra-reveal 0s 3s forwards;
+}
+
+@keyframes bootstra-reveal {
+  to {
+    visibility: visible;
+  }
+}
 .bootstra-cursor {
   position: absolute;
   z-index: 20000;

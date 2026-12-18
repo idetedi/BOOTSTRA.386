@@ -1,5 +1,5 @@
 /*!
- * BOOTSTRA/386 v5.3.1 (https://kristopolous.github.io/BOOTSTRA.386/)
+ * BOOTSTRA/386 v5.3.9 (https://kristopolous.github.io/BOOTSTRA.386/)
  * The loading animation, the block cursor and a couple of helpers.
  *
  * Settings go in a global `_386` object declared before this script:
@@ -10,11 +10,17 @@
  *   onePass      skip the second, cursor only, pass
  *   speedFactor  higher is faster
  *
- * For the full screen paint-in the page has to start out hidden:
+ * For the full screen paint-in the page has to start out hidden. Put this
+ * in the <head>:
  *
- *   <style>body { visibility: hidden }</style>
+ *   <script>document.documentElement.classList.add('bootstra-loading')</script>
  *
- * Without that only the cursor fly-by runs.
+ * With JavaScript off the class is never added and the page shows as is.
+ * If this script never runs, the css shows the page on its own after
+ * $bootstra-reveal-delay (3s). The older `body { visibility: hidden }`
+ * still works, but leaves the page blank when this script does not run.
+ *
+ * Without either, only the cursor fly-by runs.
  */
 (function () {
   'use strict'
@@ -84,6 +90,12 @@
     })
   }
 
+  // We are in charge now: drop the class that keeps the page hidden
+  // (see html.bootstra-loading in _dos.scss).
+  function ready() {
+    document.documentElement.classList.remove('bootstra-loading')
+  }
+
   // The loading animation: paint the page in from the bottom right the
   // way a slow video card would, then fly a cursor over it.
   function loading() {
@@ -92,6 +104,7 @@
 
     if (_386.fastLoad || reduced) {
       body.style.visibility = 'visible'
+      ready()
       return
     }
 
@@ -124,6 +137,7 @@
     if (pass === 0) {
       body.appendChild(wrap)
       body.style.visibility = 'visible'
+      ready()
     } else {
       body.appendChild(cursor)
       rounds /= 2
