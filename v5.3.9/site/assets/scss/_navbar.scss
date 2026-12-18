@@ -1,0 +1,40 @@
+// The docs menu bar: one gray row across the top of the screen.
+
+.bd-navbar {
+  padding: 0;
+  background-color: $grayLight;
+
+  // On a narrow screen the bar wraps and scrolls with the page
+  @include media-breakpoint-down(md) {
+    position: static;
+    flex-wrap: wrap;
+
+    .navbar-nav {
+      flex-wrap: wrap;
+    }
+  }
+
+  .navbar-brand {
+    padding: 0 $space-width;
+    margin: 0;
+    color: $blue;
+
+    &:hover,
+    &:focus {
+      color: $white;
+      background-color: $black;
+    }
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+  }
+
+  .nav-link {
+    padding: 0 $space-width;
+  }
+
+  .dropdown-menu {
+    --bs-dropdown-min-width: #{$space-width * 20};
+  }
+}

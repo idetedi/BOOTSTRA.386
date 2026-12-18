@@ -1,0 +1,176 @@
+//
+// Check/radio
+//
+// [ ] [X] ( ) (•) and █░░ ░░█ rendered from the font as background images
+// so they work without a label and in every browser.
+
+@mixin form-check-icons($color) {
+  --#{$prefix}form-check-bg-image: #{dos-glyph("checkbox-unchecked", $color)};
+
+  &[type="radio"] {
+    --#{$prefix}form-check-bg-image: #{dos-glyph("radio-unchecked", $color)};
+  }
+
+  &:checked {
+    &[type="checkbox"] {
+      --#{$prefix}form-check-bg-image: #{dos-glyph("checkbox-checked", $color)};
+    }
+
+    &[type="radio"] {
+      --#{$prefix}form-check-bg-image: #{dos-glyph("radio-checked", $color)};
+    }
+  }
+
+  &[type="checkbox"]:indeterminate {
+    --#{$prefix}form-check-bg-image: #{dos-glyph("checkbox-indeterminate", $color)};
+  }
+
+  .form-switch & {
+    --#{$prefix}form-check-bg-image: #{dos-glyph("switch-off", $color)};
+
+    &:checked {
+      --#{$prefix}form-check-bg-image: #{dos-glyph("switch-on", $color)};
+    }
+  }
+}
+
+.form-check {
+  display: block;
+  min-height: $form-check-min-height;
+  padding-left: $form-check-padding-start;
+  margin-bottom: $form-check-margin-bottom;
+
+  .form-check-input {
+    float: left;
+    margin-left: $form-check-padding-start * -1;
+  }
+}
+
+.form-check-reverse {
+  padding-right: $form-check-padding-start;
+  padding-left: 0;
+  text-align: right;
+
+  .form-check-input {
+    float: right;
+    margin-right: $form-check-padding-start * -1;
+    margin-left: 0;
+  }
+}
+
+.form-check-input {
+  --#{$prefix}form-check-bg: transparent;
+
+  width: $form-check-input-width;
+  height: $line-height;
+  margin-top: 0;
+  vertical-align: top;
+  appearance: none;
+  background-color: var(--#{$prefix}form-check-bg);
+  background-image: var(--#{$prefix}form-check-bg-image);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: $form-check-input-width $line-height;
+  border: 0;
+  print-color-adjust: exact; // Keep themed appearance for print
+  @include form-check-icons("grayLight");
+
+  &:focus {
+    outline: 0;
+    @include form-check-icons("white");
+  }
+
+  &:disabled {
+    pointer-events: none;
+    filter: none;
+    @include form-check-icons("grayDark");
+  }
+
+  // Use disabled attribute in addition of :disabled pseudo-class
+  // See: https://github.com/twbs/bootstrap/issues/28247
+  &[disabled],
+  &:disabled {
+    ~ .form-check-label {
+      color: $grayDark;
+      cursor: default;
+    }
+  }
+}
+
+.form-check-label {
+  color: $form-check-label-color;
+  cursor: $form-check-label-cursor;
+}
+
+.form-check-input:checked ~ .form-check-label {
+  color: $white;
+}
+
+//
+// Switch
+//
+
+.form-switch {
+  padding-left: $form-switch-padding-start;
+
+  .form-check-input {
+    width: $form-switch-width;
+    margin-left: $form-switch-padding-start * -1;
+  }
+
+  &.form-check-reverse {
+    padding-right: $form-switch-padding-start;
+    padding-left: 0;
+
+    .form-check-input {
+      margin-right: $form-switch-padding-start * -1;
+      margin-left: 0;
+    }
+  }
+}
+
+.form-check-inline {
+  display: inline-block;
+  margin-right: $form-check-inline-margin-end;
+}
+
+.btn-check {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+
+  &[disabled],
+  &:disabled {
+    + .btn {
+      pointer-events: none;
+      filter: none;
+      opacity: 1;
+    }
+  }
+}
+
+// Checks on a gray panel are black.
+.card,
+.alert,
+.modal-content,
+.popover,
+.toast,
+.offcanvas,
+.accordion-item,
+.dropdown-menu {
+  .form-check-input {
+    @include form-check-icons("black");
+
+    &:focus {
+      @include form-check-icons("white");
+    }
+
+    &:disabled {
+      @include form-check-icons("grayDark");
+    }
+  }
+
+  .form-check-input:checked ~ .form-check-label {
+    color: $black;
+  }
+}

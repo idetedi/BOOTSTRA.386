@@ -1,0 +1,27 @@
+// The menu bar is fixed to the top row; the page starts one row below it.
+body {
+  @include media-breakpoint-up(md) {
+    padding-top: $line-height * 2;
+  }
+}
+
+.bd-gutter {
+  --bs-gutter-x: #{$bd-gutter-x};
+}
+
+// The page is one block, 120 columns wide, centered on the screen like
+// the v2 docs.
+.bd-page {
+  max-width: $space-width * 120;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.bd-layout {
+  margin-bottom: $line-height;
+}
+
+.bd-main,
+.bd-content {
+  min-width: 1px; // Fix width when bd-content contains a `<pre>` https://github.com/twbs/bootstrap/issues/25410
+}

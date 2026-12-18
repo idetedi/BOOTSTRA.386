@@ -1,0 +1,64 @@
+// Close button
+//
+// [■] in the corner of the title bar, the way Turbo Vision drew it.
+
+.btn-close {
+  // scss-docs-start close-css-vars
+  --#{$prefix}btn-close-color: #{$btn-close-color};
+  --#{$prefix}btn-close-bg: none;
+  --#{$prefix}btn-close-opacity: 1;
+  --#{$prefix}btn-close-hover-opacity: 1;
+  --#{$prefix}btn-close-focus-shadow: none;
+  --#{$prefix}btn-close-focus-opacity: 1;
+  --#{$prefix}btn-close-disabled-opacity: 1;
+  --#{$prefix}btn-close-white-filter: none;
+  // scss-docs-end close-css-vars
+
+  box-sizing: content-box;
+  width: $btn-close-width;
+  height: $btn-close-height;
+  padding: 0;
+  line-height: $line-height;
+  color: var(--#{$prefix}btn-close-color);
+  text-align: center;
+  background: transparent;
+  border: 0; // for button elements
+  opacity: 1;
+
+  &::before {
+    content: "[\25a0]";
+  }
+
+  &:hover {
+    color: $yellow;
+    text-decoration: none;
+  }
+
+  &:focus {
+    outline: 0;
+  }
+
+  &:disabled,
+  &.disabled {
+    color: $grayDark;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@mixin btn-close-white() {
+  --#{$prefix}btn-close-color: #{$white};
+}
+
+.btn-close-white {
+  @include btn-close-white();
+}
+
+// On a gray panel the close button is black
+.card .btn-close,
+.alert .btn-close,
+.modal-body .btn-close,
+.toast-body .btn-close,
+.offcanvas-body .btn-close {
+  --#{$prefix}btn-close-color: #{$black};
+}

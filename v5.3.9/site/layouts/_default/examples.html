@@ -1,0 +1,119 @@
+<!doctype html>
+<html {{ if eq .Page.Params.direction "rtl" }}lang="ar" dir="rtl"{{ else }}lang="en"{{ end }}{{ with .Page.Params.html_class }} class="{{ . }}"{{ end }} data-bs-theme="auto">
+  <head>
+    {{- $colorModeJS := printf "/docs/%s/assets/js/color-modes.js" $.Site.Params.docs_version -}}
+    <script src="{{ $colorModeJS | relURL }}"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="{{ .Site.Params.authors }}">
+    <meta name="generator" content="Hugo {{ hugo.Version }}">
+    <title>{{ .Page.Title | markdownify }} · {{ .Site.Title | markdownify }} v{{ .Site.Params.docs_version }}</title>
+
+    <link rel="canonical" href="{{ .Permalink }}">
+
+    {{ with .Params.robots -}}
+    <meta name="robots" content="{{ . }}">
+    {{- end }}
+
+    {{ partial "stylesheet" . }}
+    {{ partial "favicons" . }}
+    {{ partial "loading" . }}
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 42px;
+        background-color: #000;
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bs-btn-color: #000;
+        --bs-btn-bg: #ffff55;
+        --bs-btn-hover-color: #ffff55;
+        --bs-btn-hover-bg: #000;
+        --bs-btn-active-color: #000;
+        --bs-btn-active-bg: #aa5500;
+      }
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+    </style>
+
+    {{ range .Page.Params.extra_css }}
+    {{ "<!-- Custom styles for this template -->" | safeHTML }}
+    <link href="{{ . }}" rel="stylesheet">
+    {{- end }}
+  </head>
+  <body{{ with .Page.Params.body_class }} class="{{ . }}"{{ end }}>
+
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn dropdown-toggle" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle screen (blue)">
+        <span id="bd-theme-text">Screen</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+        <li><button type="button" class="dropdown-item" data-bs-theme-value="light" aria-pressed="false">Blue</button></li>
+        <li><button type="button" class="dropdown-item" data-bs-theme-value="dark" aria-pressed="false">Black</button></li>
+        <li><button type="button" class="dropdown-item active" data-bs-theme-value="auto" aria-pressed="true">Auto</button></li>
+      </ul>
+    </div>
+
+    {{ .Content }}
+
+    {{- if eq hugo.Environment "production" -}}
+      <script src="/docs/{{ .Site.Params.docs_version }}/dist/js/bootstrap.bundle.min.js" {{ printf "integrity=%q" .Site.Params.cdn.js_bundle_hash | safeHTMLAttr }} crossorigin="anonymous"></script>
+    {{- else -}}
+      <script src="/docs/{{ .Site.Params.docs_version }}/dist/js/bootstrap.bundle.js"></script>
+      <script src="/docs/{{ .Site.Params.docs_version }}/dist/js/bootstrap-386.js"></script>
+    {{- end }}
+    <script>_386.magicCursor()</script>
+
+    {{ range .Page.Params.extra_js -}}
+      <script{{ with .async }} async{{ end }} src="{{ .src }}"{{ with .integrity }} {{ printf "integrity=%q" . | safeHTMLAttr }} crossorigin="anonymous"{{ end }}></script>
+    {{- end -}}
+  </body>
+</html>

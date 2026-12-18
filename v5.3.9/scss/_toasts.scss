@@ -1,0 +1,93 @@
+// A toast is a little dialog: gray panel, magenta title bar, drop shadow.
+
+.toast {
+  // scss-docs-start toast-css-vars
+  --#{$prefix}toast-zindex: #{$zindex-toast};
+  --#{$prefix}toast-padding-x: #{$toast-padding-x};
+  --#{$prefix}toast-padding-y: #{$toast-padding-y};
+  --#{$prefix}toast-spacing: #{$toast-spacing};
+  --#{$prefix}toast-max-width: #{$toast-max-width};
+  @include rfs($toast-font-size, --#{$prefix}toast-font-size);
+  --#{$prefix}toast-color: #{$toast-color};
+  --#{$prefix}toast-bg: #{$toast-background-color};
+  --#{$prefix}toast-border-width: 0;
+  --#{$prefix}toast-border-color: transparent;
+  --#{$prefix}toast-border-radius: 0;
+  --#{$prefix}toast-box-shadow: none;
+  --#{$prefix}toast-header-color: #{$toast-header-color};
+  --#{$prefix}toast-header-bg: #{$toast-header-background-color};
+  --#{$prefix}toast-header-border-color: transparent;
+  // scss-docs-end toast-css-vars
+
+  width: var(--#{$prefix}toast-max-width);
+  max-width: 100%;
+  @include font-size(var(--#{$prefix}toast-font-size));
+  color: var(--#{$prefix}toast-color);
+  pointer-events: auto;
+  background-color: var(--#{$prefix}toast-bg);
+  background-clip: padding-box;
+  border: 0;
+  @include dos-shadow();
+  @include plain-headers();
+
+  &.showing {
+    opacity: 0;
+  }
+
+  &:not(.show) {
+    display: none;
+  }
+
+  a:not(.btn) {
+    color: $blue;
+
+    &:hover,
+    &:focus {
+      color: $white;
+    }
+  }
+}
+
+.toast-container {
+  --#{$prefix}toast-zindex: #{$zindex-toast};
+
+  position: absolute;
+  z-index: var(--#{$prefix}toast-zindex);
+  width: max-content;
+  max-width: 100%;
+  pointer-events: none;
+
+  > :not(:last-child) {
+    margin-bottom: var(--#{$prefix}toast-spacing);
+  }
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  padding: var(--#{$prefix}toast-padding-y) var(--#{$prefix}toast-padding-x);
+  color: var(--#{$prefix}toast-header-color);
+  background-color: var(--#{$prefix}toast-header-bg);
+  background-clip: padding-box;
+  border-bottom: 0;
+
+  .btn-close {
+    margin-right: 0;
+    margin-left: var(--#{$prefix}toast-padding-x);
+  }
+
+  img,
+  svg {
+    display: none;
+  }
+
+  .text-body-secondary,
+  .text-muted {
+    color: var(--#{$prefix}toast-header-color) !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
+.toast-body {
+  padding: $line-height var(--#{$prefix}toast-padding-x);
+  word-wrap: break-word;
+}

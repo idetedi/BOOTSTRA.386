@@ -1,0 +1,26 @@
+{{- $url := split .Permalink "/" -}}
+{{- $page_version := index $url (sub (len $url) 4) -}}
+{{- $group_slug := index $url (sub (len $url) 3) -}}
+{{- $page_slug := index $url (sub (len $url) 2) -}}
+
+{{- $versions_link := "" -}}
+{{- if and (eq .Layout "docs") (eq $page_version .Site.Params.docs_version) -}}
+  {{- $versions_link = printf "%s/%s/" $group_slug $page_slug -}}
+{{- else if (eq .Layout "single") }}
+  {{- $versions_link = printf "%s/" $page_slug -}}
+{{- end }}
+
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">v{{ .Site.Params.docs_version }}</a>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><h6 class="dropdown-header">BOOTSTRA/386</h6></li>
+    <li><a class="dropdown-item active" aria-current="true" href="{{ if .IsHome }}/{{ else }}/docs/{{ .Site.Params.docs_version }}/{{ $versions_link }}{{ end }}">v{{ .Site.Params.docs_version }} (this one)</a></li>
+    <li><a class="dropdown-item" href="https://kristopolous.github.io/BOOTSTRA.386/">All versions</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header">Bootstrap</h6></li>
+    <li><a class="dropdown-item" href="https://getbootstrap.com/docs/{{ .Site.Params.docs_version }}/{{ $versions_link }}">v{{ .Site.Params.docs_version }}</a></li>
+    <li><a class="dropdown-item" href="https://getbootstrap.com/docs/4.6/">v4.6</a></li>
+    <li><a class="dropdown-item" href="https://getbootstrap.com/docs/3.4/">v3.4</a></li>
+    <li><a class="dropdown-item" href="https://getbootstrap.com/2.3.2/">v2.3.2</a></li>
+  </ul>
+</li>

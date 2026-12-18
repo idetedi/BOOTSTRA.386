@@ -1,0 +1,101 @@
+// Select
+//
+// A gray block with a ▼ at the right hand end.
+
+.form-select {
+  --#{$prefix}form-select-bg-img: #{$form-select-indicator};
+
+  display: block;
+  width: 100%;
+  padding: $form-select-padding-y $form-select-indicator-padding $form-select-padding-y $form-select-padding-x;
+  font-family: $form-select-font-family;
+  @include font-size($form-select-font-size);
+  font-weight: $form-select-font-weight;
+  line-height: $form-select-line-height;
+  color: $form-select-color;
+  appearance: none;
+  background-color: $form-select-bg;
+  background-image: var(--#{$prefix}form-select-bg-img), var(--#{$prefix}form-select-bg-icon, none);
+  background-repeat: no-repeat;
+  background-position: $form-select-bg-position;
+  background-size: $form-select-bg-size;
+  border: 0;
+
+  // The native list is drawn by the browser; it is told the colors and
+  // kept out of the OS dark scheme so it stays on the palette.
+  color-scheme: light;
+
+  option,
+  optgroup {
+    color: $black;
+    background-color: $grayLight;
+  }
+
+  option:checked {
+    color: $white;
+    background-color: $black;
+  }
+
+  option:disabled {
+    color: $grayDark;
+  }
+
+  &:focus {
+    --#{$prefix}form-select-bg-img: #{dos-glyph("arrow-down", "white")};
+    outline: 0;
+  }
+
+  &[multiple],
+  &[size]:not([size="1"]) {
+    padding-right: $form-select-padding-x;
+    background-image: none;
+
+    option {
+      padding: 0 $space-width;
+      margin: 0;
+      line-height: $line-height;
+      min-height: $line-height;
+
+    }
+  }
+
+  &:disabled {
+    color: $form-select-disabled-color;
+    background-color: $form-select-disabled-bg;
+  }
+
+  // Remove outline from select box in FF
+  &:-moz-focusring {
+    color: transparent;
+    text-shadow: 0 0 0 $form-select-color;
+  }
+}
+
+.form-select-sm,
+.form-select-lg {
+  padding-top: $form-select-padding-y;
+  padding-bottom: $form-select-padding-y;
+  padding-left: $form-select-padding-x;
+  @include font-size($form-select-font-size);
+}
+
+.card,
+.alert,
+.modal-content,
+.popover,
+.toast,
+.offcanvas,
+.accordion-item {
+  .form-select {
+    background-color: $white;
+
+    option,
+    optgroup {
+      background-color: $white;
+    }
+
+    option:checked {
+      background-color: $black;
+    }
+  }
+}

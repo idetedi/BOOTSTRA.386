@@ -1,0 +1,58 @@
+// scss-docs-start caret-mixins
+// Carets are the triangle glyphs of code page 437.
+
+@mixin caret-down($width: $caret-width) {
+  content: "\25bc";
+}
+
+@mixin caret-up($width: $caret-width) {
+  content: "\25b2";
+}
+
+@mixin caret-end($width: $caret-width) {
+  content: "\25ba";
+}
+
+@mixin caret-start($width: $caret-width) {
+  content: "\25c4";
+}
+
+@mixin caret(
+  $direction: down,
+  $width: $caret-width,
+  $spacing: $caret-spacing,
+  $vertical-align: $caret-vertical-align
+) {
+  @if $enable-caret {
+    &::after {
+      display: inline-block;
+      margin-left: $spacing;
+      vertical-align: $vertical-align;
+      @if $direction == down {
+        @include caret-down($width);
+      } @else if $direction == up {
+        @include caret-up($width);
+      } @else if $direction == end {
+        @include caret-end($width);
+      }
+    }
+
+    @if $direction == start {
+      &::after {
+        display: none;
+      }
+
+      &::before {
+        display: inline-block;
+        margin-right: $spacing;
+        vertical-align: $vertical-align;
+        @include caret-start($width);
+      }
+    }
+
+    &:empty::after {
+      margin-left: 0;
+    }
+  }
+}
+// scss-docs-end caret-mixins

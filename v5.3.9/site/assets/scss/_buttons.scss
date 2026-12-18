@@ -1,0 +1,40 @@
+// Buttons
+//
+// Custom buttons for the docs.
+
+// scss-docs-start btn-css-vars-example
+.btn-bd-primary {
+  --bs-btn-color: #{$black};
+  --bs-btn-bg: var(--bd-accent);
+  --bs-btn-border-color: var(--bd-accent);
+  --bs-btn-hover-color: var(--bd-accent);
+  --bs-btn-hover-bg: #{$black};
+  --bs-btn-hover-border-color: #{$black};
+  --bs-btn-focus-shadow-rgb: var(--bd-accent-rgb);
+  --bs-btn-active-color: #{$black};
+  --bs-btn-active-bg: #{$brown};
+  --bs-btn-active-border-color: #{$brown};
+}
+// scss-docs-end btn-css-vars-example
+
+.btn-bd-accent {
+  --bs-btn-color: var(--bd-accent);
+  --bs-btn-bg: #{$black};
+  --bs-btn-hover-color: #{$black};
+  --bs-btn-hover-bg: var(--bd-accent);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+}
+
+.btn-bd-light {
+  --bs-btn-color: #{$black};
+  --bs-btn-bg: #{$grayLight};
+  --bs-btn-hover-color: #{$white};
+  --bs-btn-hover-bg: #{$black};
+  --bs-btn-active-color: #{$white};
+  --bs-btn-active-bg: #{$grayDark};
+}
+
+.bd-btn-lg {
+  padding: 0 $space-width * 2;
+}

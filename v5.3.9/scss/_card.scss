@@ -1,0 +1,224 @@
+//
+// Base styles
+//
+// A card is a gray panel with a magenta title bar, like a window.
+
+.card {
+  // scss-docs-start card-css-vars
+  --#{$prefix}card-spacer-y: #{$card-spacer-y};
+  --#{$prefix}card-spacer-x: #{$card-spacer-x};
+  --#{$prefix}card-title-spacer-y: #{$card-title-spacer-y};
+  --#{$prefix}card-title-color: #{$card-title-color};
+  --#{$prefix}card-subtitle-color: #{$grayDark};
+  --#{$prefix}card-border-width: 0;
+  --#{$prefix}card-border-color: transparent;
+  --#{$prefix}card-border-radius: 0;
+  --#{$prefix}card-box-shadow: none;
+  --#{$prefix}card-inner-border-radius: 0;
+  --#{$prefix}card-cap-padding-y: #{$card-cap-padding-y};
+  --#{$prefix}card-cap-padding-x: #{$card-cap-padding-x};
+  --#{$prefix}card-cap-bg: #{$card-cap-bg};
+  --#{$prefix}card-cap-color: #{$card-cap-color};
+  --#{$prefix}card-height: #{$card-height};
+  --#{$prefix}card-color: #{$card-color};
+  --#{$prefix}card-bg: #{$card-bg};
+  --#{$prefix}card-img-overlay-padding: #{$card-img-overlay-padding};
+  --#{$prefix}card-group-margin: #{$card-group-margin};
+  // scss-docs-end card-css-vars
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; // See https://github.com/twbs/bootstrap/pull/22740#issuecomment-305868106
+  height: var(--#{$prefix}card-height);
+  color: var(--#{$prefix}card-color);
+  word-wrap: break-word;
+  background-color: var(--#{$prefix}card-bg);
+  background-clip: border-box;
+  border: 0;
+
+  > hr {
+    margin-right: 0;
+    margin-left: 0;
+    border-top-color: $black;
+  }
+
+  > .list-group {
+    margin: 0;
+    border: 0;
+
+    .list-group-item {
+      color: var(--#{$prefix}card-color);
+    }
+  }
+
+  // Links on a gray panel are blue
+  a:not(.btn):not(.list-group-item):not(.nav-link):not(.dropdown-item):not(.card-link) {
+    color: $blue;
+
+    &:hover,
+    &:focus {
+      color: $white;
+    }
+  }
+}
+
+.card-body {
+  // Enable `flex-grow: 1` for decks and groups so that card blocks take up
+  // as much space as possible, ensuring footers are aligned to the bottom.
+  flex: 1 1 auto;
+  padding: var(--#{$prefix}card-spacer-y) var(--#{$prefix}card-spacer-x);
+  color: var(--#{$prefix}card-color);
+  @include plain-headers();
+}
+
+.card .card-title {
+  margin-bottom: var(--#{$prefix}card-title-spacer-y);
+  color: var(--#{$prefix}card-title-color);
+
+  &::before {
+    margin-right: $space-width;
+    content: ">>";
+  }
+
+  &::after {
+    margin-left: $space-width;
+    content: "<<";
+  }
+}
+
+.card-subtitle {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: $space-width * 3;
+  color: var(--#{$prefix}card-subtitle-color);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+.card-link {
+  color: $blue;
+  text-decoration: none;
+
+  &:hover {
+    color: $white;
+    text-decoration: none;
+  }
+
+  + .card-link {
+    margin-left: var(--#{$prefix}card-spacer-x);
+  }
+}
+
+//
+// Optional textual caps
+//
+
+.card-header {
+  padding: var(--#{$prefix}card-cap-padding-y) var(--#{$prefix}card-cap-padding-x);
+  margin-bottom: 0; // Removes the default margin-bottom of <hN>
+  color: var(--#{$prefix}card-cap-color);
+  background-color: var(--#{$prefix}card-cap-bg);
+  border-bottom: 0;
+  @include plain-headers();
+
+  a:not(.btn) {
+    color: var(--#{$prefix}card-cap-color);
+  }
+}
+
+.card-header,
+.card-footer {
+  .text-body-secondary,
+  .text-body-tertiary,
+  .text-muted {
+    color: var(--#{$prefix}card-cap-color) !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
+.card-footer {
+  padding: var(--#{$prefix}card-cap-padding-y) var(--#{$prefix}card-cap-padding-x);
+  color: var(--#{$prefix}card-cap-color);
+  background-color: var(--#{$prefix}card-cap-bg);
+  border-top: 0;
+}
+
+
+//
+// Header navs
+//
+
+.card-header-tabs {
+  margin: 0 calc(-1 * var(--#{$prefix}card-cap-padding-x)) 0; // stylelint-disable-line function-disallowed-list
+  padding-left: $space-width;
+  border-bottom: 0;
+
+  .nav-link {
+    --#{$prefix}nav-link-color: var(--#{$prefix}card-cap-color);
+    --#{$prefix}nav-link-hover-color: var(--#{$prefix}card-cap-color);
+    --#{$prefix}nav-tabs-border-color: var(--#{$prefix}card-cap-color);
+  }
+
+  .nav-link.active {
+    --#{$prefix}nav-tabs-link-active-color: var(--#{$prefix}card-color);
+    background-color: var(--#{$prefix}card-bg);
+    border-bottom-color: var(--#{$prefix}card-bg);
+  }
+}
+
+.card-header-pills {
+  margin-right: calc(-1 * var(--#{$prefix}card-cap-padding-x)); // stylelint-disable-line function-disallowed-list
+  margin-left: calc(-1 * var(--#{$prefix}card-cap-padding-x)); // stylelint-disable-line function-disallowed-list
+
+  .nav-link {
+    --#{$prefix}nav-link-color: var(--#{$prefix}card-cap-color);
+    --#{$prefix}nav-link-hover-color: var(--#{$prefix}card-cap-color);
+  }
+}
+
+// Card image
+.card-img-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--#{$prefix}card-img-overlay-padding);
+}
+
+.card-img,
+.card-img-top,
+.card-img-bottom {
+  width: 100%; // Required because we use flexbox and this inherently applies align-self: stretch
+}
+
+//
+// Card groups
+//
+
+.card-group {
+  // The child selector allows nested `.card` within `.card-group`
+  // to display properly.
+  > .card {
+    margin-bottom: var(--#{$prefix}card-group-margin);
+  }
+
+  @include media-breakpoint-up(sm) {
+    display: flex;
+    flex-flow: row wrap;
+    // The child selector allows nested `.card` within `.card-group`
+    // to display properly.
+    > .card {
+      // Flexbugs #4: https://github.com/philipwalton/flexbugs#flexbug-4
+      flex: 1 0 0%;
+      margin-bottom: 0;
+
+      + .card {
+        margin-left: var(--#{$prefix}card-group-margin);
+        border-left: 0;
+      }
+    }
+  }
+}

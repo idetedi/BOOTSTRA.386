@@ -1,0 +1,33 @@
+{{ define "body_override" }}<body>{{ end }}
+{{ define "main" }}
+  <div class="container-fluid bd-gutter bd-page bd-layout">
+    <div class="row">
+      <aside class="col-md-3 bd-sidebar">
+        {{ partial "docs-sidebar" . }}
+      </aside>
+
+      <main class="col-md-9 bd-main" id="content">
+        <h1 class="bd-title">{{ .Title | markdownify }}{{ if .Page.Params.added }} <small class="text-body-secondary">added in v{{ .Page.Params.added }}</small>{{ end }}</h1>
+        {{ with .Page.Params.Description }}<p class="lead bd-lead">{{ . | markdownify }}</p>{{ end }}
+
+        <div class="bd-content">
+          {{ if .Page.Params.sections }}
+            <ul>
+            {{ range .Page.Params.sections }}
+              <li><a href="../{{ urlize .title }}/">{{ .title }}</a>: {{ .description }}</li>
+            {{ end }}
+            </ul>
+          {{ end }}
+
+          {{ .Content }}
+        </div>
+      </main>
+    </div>
+  </div>
+{{ end }}
+{{ define "footer" }}
+  {{ range .Page.Params.extra_js -}}
+    <script{{ with .async }} async{{ end }} src="{{ .src }}"></script>
+  {{- end -}}
+  <div class="position-fixed" aria-hidden="true"><input type="text" tabindex="-1"></div>
+{{ end }}

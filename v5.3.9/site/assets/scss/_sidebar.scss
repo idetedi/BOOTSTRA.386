@@ -1,0 +1,75 @@
+// The docs navigation: a gray box with a black frame and a drop shadow,
+// like the menu of a text mode program.
+
+.bd-sidebar {
+  @include media-breakpoint-up(md) {
+    position: sticky;
+    top: $line-height * 2;
+    max-height: subtract(100vh, $line-height * 2);
+    overflow-y: auto;
+  }
+}
+
+.bd-links {
+  @include dos-border-single($black, $character-space: 1);
+  @include dos-border-background($grayLight);
+  @include dos-shadow();
+  margin-right: $space-width + $dos-border-margin-x;
+  margin-bottom: $line-height;
+  color: $black;
+  background-color: $grayLight;
+}
+
+.bd-links-group + .bd-links-group {
+  margin-top: 0;
+}
+
+.bd-links-heading {
+  display: block;
+  color: $black;
+  text-decoration: none;
+
+  @include dos-hotkey($red);
+
+  &:hover,
+  &:focus,
+  &.active {
+    color: $white;
+    background-color: $black;
+
+    &::first-letter {
+      color: $redBright;
+    }
+  }
+
+  &.active {
+    background-color: $cyan;
+  }
+}
+
+.bd-sidenav {
+  display: none;
+  margin-bottom: 0;
+
+  .bd-links-group.active > & {
+    display: block;
+  }
+}
+
+.bd-links-link {
+  display: block;
+  padding-left: $space-width * 2;
+  color: $black;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: $white;
+    background-color: $black;
+  }
+
+  &.active {
+    color: $white;
+    background-color: $cyan;
+  }
+}

@@ -1,0 +1,60 @@
+// Floating labels
+//
+// Nothing floats in text mode. The field is two rows tall: the label on
+// the first row and the value on the second.
+
+.form-floating {
+  position: relative;
+
+  > .form-control,
+  > .form-control-plaintext,
+  > .form-select {
+    height: $form-floating-height;
+    min-height: $form-floating-height;
+    padding-top: $form-floating-input-padding-t;
+    padding-bottom: $form-floating-input-padding-b;
+    line-height: $form-floating-line-height;
+  }
+
+  > label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    height: $form-floating-label-height;
+    padding: 0 $form-floating-padding-x;
+    overflow: hidden;
+    color: $grayDark;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 0;
+  }
+
+  > .form-control,
+  > .form-control-plaintext {
+    &::placeholder {
+      color: transparent;
+    }
+  }
+
+  > .form-select {
+    background-position: right 0 bottom;
+  }
+
+  > textarea.form-control {
+    padding-top: $line-height + $dos-border-margin-y;
+
+    ~ label {
+      top: $line-height * .5 + $dos-border-margin-y;
+      left: $dos-border-margin-x + $dos-border-width;
+      color: $grayLight;
+    }
+  }
+
+  > :disabled ~ label,
+  > .form-control:disabled ~ label { // Required for `.form-control`s because of specificity
+    color: $form-floating-label-disabled-color;
+  }
+}

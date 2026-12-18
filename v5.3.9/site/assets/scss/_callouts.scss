@@ -1,0 +1,40 @@
+//
+// Callouts
+//
+// A callout is a note on black with a thick colored rule down its left side.
+
+.bd-callout {
+  --#{$prefix}link-color-rgb: #{to-rgb($yellow)};
+  --#{$prefix}code-color: #{$cyanBright};
+
+  padding: $line-height $space-width * 2;
+  margin-top: 0;
+  margin-bottom: $line-height;
+  color: $white;
+  background-color: $black;
+  border-left: $space-width solid var(--bd-callout-border, #{$grayDark});
+  @include plain-headers();
+
+  h4 {
+    margin-bottom: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  .highlight {
+    background-color: $grayDark;
+  }
+
+  strong {
+    color: $white;
+  }
+}
+
+// Variations
+@each $variant in $bd-callout-variants {
+  .bd-callout-#{$variant} {
+    --bd-callout-border: var(--bs-#{$variant});
+  }
+}

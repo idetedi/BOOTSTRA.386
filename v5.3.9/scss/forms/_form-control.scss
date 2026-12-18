@@ -1,0 +1,221 @@
+//
+// General form controls (plus a few specific high-level interfaces)
+//
+// A text field is [text in brackets] on a gray block. A textarea is a
+// gray patch of the screen.
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: $input-padding-y $input-padding-x;
+  font-family: $input-font-family;
+  @include font-size($input-font-size);
+  font-weight: $input-font-weight;
+  line-height: $input-line-height;
+  color: $input-color;
+  appearance: none; // Fix appearance for date inputs in Safari
+  background-color: $input-bg;
+  background-image: dos-glyph("left-brace", "black"), dos-glyph("right-brace", "black");
+  background-repeat: no-repeat;
+  background-position: left bottom, right bottom;
+  background-clip: padding-box;
+  border: 0;
+  height: $input-height; // browsers size a text input from the font's own metrics otherwise
+
+  &[type="file"] {
+    overflow: hidden; // prevent pseudo element button overlap
+    background-image: none;
+
+    &:not(:disabled):not([readonly]) {
+      cursor: pointer;
+    }
+  }
+
+  // Customize the `:focus` state to imitate native WebKit styles.
+  &:focus {
+    color: $input-focus-color;
+    background-color: $input-focus-bg;
+    background-image: dos-glyph("left-brace", "white"), dos-glyph("right-brace", "white");
+    outline: 0;
+  }
+
+  // Add some height to date inputs on iOS
+  // https://github.com/twbs/bootstrap/issues/23307
+  // TODO: we can remove this workaround once https://bugs.webkit.org/show_bug.cgi?id=198959 is resolved
+  &::-webkit-date-and-time-value {
+    // On Android Chrome, form-control's "width: 100%" makes the input width too small
+    // Tested under Android 11 / Chrome 89, Android 12 / Chrome 100, Android 13 / Chrome 109
+    //
+    // On iOS Safari, form-control's "appearance: none" + "width: 100%" makes the input width too small
+    // Tested under iOS 16.2 / Safari 16.2
+    min-width: 85px; // Seems to be a good minimum safe width
+
+    // Add some height to date inputs on iOS
+    // https://github.com/twbs/bootstrap/issues/23307
+    // TODO: we can remove this workaround once https://bugs.webkit.org/show_bug.cgi?id=198959 is resolved
+    // Multiply line-height by 1em if it has no unit
+    height: if(unit($input-line-height) == "", $input-line-height * 1em, $input-line-height);
+
+    // Android Chrome type="date" is taller than the other inputs
+    // because of "margin: 1px 24px 1px 4px" inside the shadow DOM
+    // Tested under Android 11 / Chrome 89, Android 12 / Chrome 100, Android 13 / Chrome 109
+    margin: 0;
+  }
+
+  // Prevent excessive date input height in Webkit
+  // https://github.com/twbs/bootstrap/issues/34433
+  &::-webkit-datetime-edit {
+    display: block;
+    padding: 0;
+  }
+
+  // Placeholder
+  &::placeholder {
+    color: $input-placeholder-color;
+    // Override Firefox's unusual default opacity; see https://github.com/twbs/bootstrap/pull/11526.
+    opacity: 1;
+  }
+
+  // Disabled inputs
+  //
+  // HTML5 says that controls under a fieldset > legend:first-child won't be
+  // disabled if the fieldset is disabled. Due to implementation difficulty, we
+  // don't honor that edge case; we style them as disabled anyway.
+  &:disabled,
+  &[readonly] {
+    color: $input-disabled-color;
+    background-color: $input-disabled-bg;
+    background-image: dos-glyph("left-brace", "grayLight"), dos-glyph("right-brace", "grayLight");
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  // File input buttons theming
+  &::file-selector-button {
+    padding: 0 $space-width;
+    margin: 0;
+    margin-inline-end: $space-width;
+    color: $form-file-button-color;
+    background-color: $form-file-button-bg;
+    pointer-events: none;
+    border: 0;
+    border-radius: 0; // stylelint-disable-line property-disallowed-list
+  }
+
+  &:hover:not(:disabled):not([readonly])::file-selector-button {
+    background-color: $form-file-button-hover-bg;
+  }
+}
+
+// Readonly controls as plain text
+//
+// Apply class to a readonly input to make it appear like regular plain
+// text (without any border, background color, focus indicator)
+
+.form-control-plaintext {
+  display: block;
+  width: 100%;
+  padding: $input-padding-y $input-padding-x;
+  margin-bottom: 0; // match inputs if this class comes on inputs with default margins
+  line-height: $input-line-height;
+  color: $input-plaintext-color;
+  background-color: transparent;
+  background-image: dos-glyph("left-brace", "grayLight"), dos-glyph("right-brace", "grayLight");
+  background-repeat: no-repeat;
+  background-position: left bottom, right bottom;
+  border: 0;
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+// Form control sizing
+//
+// There is one size. The classes are kept so markup keeps working.
+
+.form-control-sm,
+.form-control-lg {
+  min-height: $input-height;
+  padding: $input-padding-y $input-padding-x;
+  @include font-size($input-font-size);
+}
+
+// A textarea is a gray patch of the screen, like v2. Its height is a
+// whole number of rows.
+// stylelint-disable selector-no-qualifying-type
+textarea {
+  &.form-control,
+  &.form-control-sm,
+  &.form-control-lg {
+    height: auto;
+    min-height: $line-height * 3;
+    padding: 0 $space-width;
+    color: $black;
+    background-color: $grayLight;
+    background-image: none;
+
+    &::placeholder {
+      color: $grayDark;
+    }
+
+    // Focus changes nothing but the caret; a field never goes bright
+    &:focus {
+      color: $black;
+      background-color: $grayLight;
+      background-image: none;
+    }
+
+    &:disabled,
+    &[readonly] {
+      color: $grayLight;
+      background-color: $grayDark;
+      background-image: none;
+    }
+  }
+}
+// stylelint-enable selector-no-qualifying-type
+
+.form-control-color {
+  width: $form-color-width;
+  height: $input-height;
+  padding: 0;
+  background-image: none;
+
+  &:not(:disabled):not([readonly]) {
+    cursor: pointer;
+  }
+
+  &::-moz-color-swatch {
+    border: 0 !important; // stylelint-disable-line declaration-no-important
+  }
+
+  &::-webkit-color-swatch {
+    border: 0 !important; // stylelint-disable-line declaration-no-important
+  }
+
+  &.form-control-sm { height: $input-height; }
+  &.form-control-lg { height: $input-height; }
+}
+
+// Text fields on a gray panel need dark brackets and a lighter field.
+.card,
+.alert,
+.modal-content,
+.popover,
+.toast,
+.offcanvas,
+.accordion-item {
+  .form-control:not(textarea) {
+    background-color: $white;
+
+    &:focus {
+      background-image: dos-glyph("left-brace", "grayDark"), dos-glyph("right-brace", "grayDark");
+    }
+  }
+
+  .form-control-plaintext {
+    color: $black;
+    background-image: dos-glyph("left-brace", "black"), dos-glyph("right-brace", "black");
+  }
+}

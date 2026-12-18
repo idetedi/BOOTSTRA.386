@@ -1,0 +1,37 @@
+// clipboard.js
+//
+// `Copy` sits in the top row of the code block, at its right end.
+
+.bd-clipboard {
+  position: relative;
+  z-index: 1;
+  display: none;
+  float: right;
+
+  + .highlight {
+    margin-top: 0;
+  }
+
+  @include media-breakpoint-up(md) {
+    display: block;
+  }
+}
+
+.btn-clipboard {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: block;
+  padding: 0 $space-width;
+  margin: 0;
+  line-height: $line-height;
+  color: $black;
+  background-color: $grayLight;
+  border: 0;
+
+  &:hover,
+  &:focus {
+    color: $white;
+    background-color: $black;
+  }
+}

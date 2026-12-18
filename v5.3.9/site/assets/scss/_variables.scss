@@ -1,0 +1,40 @@
+// Local docs variables
+//
+// BOOTSTRA/386: the docs chrome is a gray menu bar, black code panels and
+// yellow accents. The `$bd-` names are kept so the stock docs partials
+// keep working.
+$bd-purple:        $grayLight;
+$bd-violet:        $grayLight;
+$bd-purple-light:  $grayLight;
+$bd-accent:        $yellow;
+
+$bd-gutter-x: $space-width * 2;
+$bd-callout-variants: info, warning, danger !default;
+
+:root,
+[data-bs-theme="light"] {
+  --bd-purple: #{$bd-purple};
+  --bd-violet: #{$bd-violet};
+  --bd-accent: #{$bd-accent};
+  --bd-violet-rgb: #{to-rgb($bd-violet)};
+  --bd-accent-rgb: #{to-rgb($bd-accent)};
+  --bd-pink-rgb: #{to-rgb($magentaBright)};
+  --bd-teal-rgb: #{to-rgb($cyanBright)};
+  --bd-violet-bg: var(--bd-violet);
+  --bd-toc-color: #{$white};
+  --bd-sidebar-link-bg: #{$black};
+  --bd-callout-link: #{to-rgb($blue)};
+  --bd-callout-code-color: #{$magenta};
+  --bd-pre-bg: #{$black};
+  --bd-dark: #{$black};
+}
+
+@include color-mode(dark, true) {
+  --bd-violet: #{$bd-violet};
+  --bd-violet-bg: #{$bd-violet};
+  --bd-toc-color: #{$white};
+  --bd-sidebar-link-bg: #{$grayDark};
+  --bd-callout-link: #{to-rgb($blue)};
+  --bd-callout-code-color: #{$magenta};
+  --bd-pre-bg: #{$grayDark};
+}
