@@ -1,6 +1,6 @@
 /*!
- * Bootstrap Utilities v5.3.1 (https://getbootstrap.com/)
- * Copyright 2011-2023 The Bootstrap Authors
+ * Bootstrap Utilities v5.3.9 (https://getbootstrap.com/)
+ * Copyright 2011-2026 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
 :root,
@@ -98,6 +98,7 @@
   --bs-link-hover-color: #ffff55;
   --bs-link-hover-color-rgb: 255, 255, 85;
   --bs-code-color: #ffffff;
+  --bs-highlight-color: #000000;
   --bs-highlight-bg: #aaaaaa;
   --bs-border-width: 1px;
   --bs-border-style: solid;
@@ -169,6 +170,8 @@
   --bs-link-color-rgb: 255, 255, 85;
   --bs-link-hover-color-rgb: 255, 255, 85;
   --bs-code-color: #ffffff;
+  --bs-highlight-color: #000000;
+  --bs-highlight-bg: #aaaaaa;
   --bs-border-color: #aaaaaa;
   --bs-border-color-translucent: #aaaaaa;
   --bs-form-valid-color: #55ff55;
@@ -464,6 +467,10 @@
 .visually-hidden:not(caption),
 .visually-hidden-focusable:not(:focus):not(:focus-within):not(caption) {
   position: absolute !important;
+}
+.visually-hidden *,
+.visually-hidden-focusable:not(:focus):not(:focus-within) * {
+  overflow: hidden !important;
 }
 
 .stretched-link::after {
