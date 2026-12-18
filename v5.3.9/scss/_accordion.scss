@@ -22,7 +22,6 @@
   --#{$prefix}accordion-btn-icon-transform: none;
   --#{$prefix}accordion-btn-icon-transition: none;
   --#{$prefix}accordion-btn-active-icon: none;
-  --#{$prefix}accordion-btn-focus-border-color: transparent;
   --#{$prefix}accordion-btn-focus-box-shadow: none;
   --#{$prefix}accordion-body-padding-x: #{$accordion-body-padding-x};
   --#{$prefix}accordion-body-padding-y: #{$accordion-body-padding-y};
@@ -104,11 +103,7 @@
 // Remove borders and border-radius to keep accordion items edge-to-edge.
 
 .accordion-flush {
-  .accordion-collapse {
-    border-width: 0;
-  }
-
-  .accordion-item {
+  > .accordion-item {
     border-right: 0;
     border-left: 0;
 

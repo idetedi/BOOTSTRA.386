@@ -33,6 +33,12 @@
 .placeholder-glow {
   .placeholder {
     animation: placeholder-glow 1.5s steps(1) infinite;
+
+    @if $enable-reduced-motion {
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
   }
 }
 
@@ -44,6 +50,12 @@
 
 .placeholder-wave {
   animation: placeholder-wave 1s steps(2) infinite;
+
+  @if $enable-reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
 }
 
 @keyframes placeholder-wave {

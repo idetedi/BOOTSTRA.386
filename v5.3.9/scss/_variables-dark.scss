@@ -53,6 +53,8 @@ $headings-color-dark:               $headings-color !default;
 $link-color-dark:                   $link-color !default;
 $link-hover-color-dark:             $link-hover-color !default;
 $code-color-dark:                   $code-color !default;
+$mark-color-dark:                   $mark-color !default;
+$mark-bg-dark:                      $mark-bg !default;
 
 
 //
@@ -83,3 +85,18 @@ $accordion-icon-active-color-dark:  $accordion-icon-active-color !default;
 $accordion-button-icon-dark:        none !default;
 $accordion-button-active-icon-dark: none !default;
 // scss-docs-end sass-dark-mode-vars
+
+
+//
+// Carousel
+//
+
+$carousel-indicator-active-bg-dark:   $carousel-dark-indicator-active-bg !default;
+$carousel-caption-color-dark:         $carousel-dark-caption-color !default;
+$carousel-control-icon-filter-dark:   $carousel-dark-control-icon-filter !default;
+
+//
+// Close button
+//
+
+$btn-close-filter-dark:             $btn-close-white-filter !default;
