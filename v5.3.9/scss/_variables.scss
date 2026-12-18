@@ -46,6 +46,7 @@ $font-size-px:    16px !default;
 $space-width:     8px !default;   // one character column
 $line-height:     14px !default;  // one text row
 $fp:              "../fonts/" !default; // where the font and svg glyphs live
+$bootstra-reveal-delay: 3s !default;   // a page hidden with .bootstra-loading shows itself after this if dos.js never runs
 
 // intensity bit on / off
 $brightMap: (

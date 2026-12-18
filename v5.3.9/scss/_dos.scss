@@ -38,6 +38,19 @@
   color: $white;
 }
 
+// The page starts hidden only when a script in the <head> puts
+// .bootstra-loading on <html>, so with JavaScript off nothing is hidden.
+// dos.js removes the class when it takes over; if it never runs (network
+// error, blocker) the animation below shows the page on its own.
+html.bootstra-loading body {
+  visibility: hidden;
+  animation: bootstra-reveal 0s $bootstra-reveal-delay forwards;
+}
+
+@keyframes bootstra-reveal {
+  to { visibility: visible; }
+}
+
 
 // The block cursor
 //

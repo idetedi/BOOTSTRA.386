@@ -69,13 +69,19 @@ Settings go in a global `_386` object declared before `bootstrap-386.js`:
  * `onePass` skips the second, cursor only, pass.
  * `speedFactor` is a multiplier; higher is faster.
 
-For the full screen paint-in the page has to start out hidden. Without it
-only the cursor fly-by runs:
+For the full screen paint-in the page has to start out hidden. Put this in
+the `<head>`; without it only the cursor fly-by runs:
 
 ```html
-<noscript><style>body { visibility: visible }</style></noscript>
-<style>body { visibility: hidden }</style>
+<script>document.documentElement.classList.add('bootstra-loading')</script>
 ```
+
+With JavaScript off the class is never added, so the page shows as usual
+and no `<noscript>` is needed. If `bootstrap-386.js` never runs (a network
+error, a blocker), the stylesheet shows the page on its own after
+`$bootstra-reveal-delay` (3s by default). The older
+`<style>body { visibility: hidden }</style>` still works, but then a page
+whose script fails to load stays blank.
 
 `_386.magicCursor()` swaps the mouse pointer for a block that snaps to the
 grid, `_386.scrollLock()` keeps the page scrolled in whole rows and
