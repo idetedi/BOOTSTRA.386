@@ -68,6 +68,8 @@ Settings go in a global `_386` object declared before `bootstrap-386.js`:
  * `fastLoad` skips the loading animation.
  * `onePass` skips the second, cursor only, pass.
  * `speedFactor` is a multiplier; higher is faster.
+ * `oncePerSession` animates only the first page of the browser session;
+   later pages show at once (remembered in `sessionStorage`, per site).
 
 For the full screen paint-in the page has to start out hidden. Put this in
 the `<head>`; without it only the cursor fly-by runs:
@@ -82,6 +84,21 @@ error, a blocker), the stylesheet shows the page on its own after
 `$bootstra-reveal-delay` (3s by default). The older
 `<style>body { visibility: hidden }</style>` still works, but then a page
 whose script fails to load stays blank.
+
+With `oncePerSession`, add the class only on the first page of the session
+so that later pages are not hidden while the script loads:
+
+```html
+<script>try { if (sessionStorage.getItem('bootstra386-seen') !== '1')
+  document.documentElement.classList.add('bootstra-loading') }
+catch (e) { document.documentElement.classList.add('bootstra-loading') }</script>
+```
+
+One line text with the class `bootstra-typing` is typed in one character
+at a time, `$bootstra-typing-step` (40ms) per character. It is plain css,
+so it also runs without JavaScript; `bootstrap-386.js` only counts the
+characters so that every step is exactly one cell. Use it on an inline
+element: `<h1><span class="bootstra-typing">BERGCHY.ES</span></h1>`.
 
 `_386.magicCursor()` swaps the mouse pointer for a block that snaps to the
 grid, `_386.scrollLock()` keeps the page scrolled in whole rows and

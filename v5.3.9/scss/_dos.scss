@@ -51,6 +51,31 @@ html.bootstra-loading body {
   to { visibility: visible; }
 }
 
+// Typing effect for one line text such as titles and prompts: the text is
+// uncovered one character cell at a time. It stays in the document the
+// whole time, so screen readers get all of it. dos.js sets --bootstra-chars
+// to the length of the text; without it the steps only approximate a cell.
+// Put the class on an inline element (a <span> inside the <h1>), not on
+// a block that draws a bar across the page.
+.bootstra-typing {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: top;
+  animation: bootstra-typing calc(var(--bootstra-chars, 24) * #{$bootstra-typing-step}) steps(var(--bootstra-chars, 24), end) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// Only the right edge moves; the other edges leave room for accents and
+// descenders that reach outside the line box.
+@keyframes bootstra-typing {
+  from { clip-path: inset(-1em 100% -1em -1em); }
+  to { clip-path: inset(-1em 0 -1em -1em); }
+}
+
 
 // The block cursor
 //
