@@ -4,9 +4,24 @@
 # Uso: scripts/merge-bootstrap.sh <scss-base> <scss-nueva> <scss-386>
 set -euo pipefail
 
-base=${1:?falta scss-base}
-nueva=${2:?falta scss-nueva}
-ours=${3:?falta scss-386}
+if [[ $# -ne 3 ]]; then
+  echo "Uso: scripts/merge-bootstrap.sh <scss-base> <scss-nueva> <scss-386>" >&2
+  echo "  <scss-base>  Sass de Bootstrap del que deriva ahora el de 386 (el scss-ref anterior)" >&2
+  echo "  <scss-nueva> Sass de la versión nueva de Bootstrap" >&2
+  echo "  <scss-386>   Sass de BOOTSTRA.386 que se actualiza" >&2
+  exit 1
+fi
+
+base=$1
+nueva=$2
+ours=$3
+
+# Seguridad: solo se fusiona sobre un scss-386 sin cambios pendientes, para que
+# cualquier resultado se pueda deshacer con `git restore`.
+if [[ -n "$(git status --porcelain -- "$ours")" ]]; then
+  echo "ERROR  $ours tiene cambios sin commit: haz commit o restáuralos antes de fusionar." >&2
+  exit 1
+fi
 conflictos=0
 
 while IFS= read -r -d '' f; do

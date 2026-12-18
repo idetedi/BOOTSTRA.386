@@ -18,13 +18,16 @@ images that checkboxes, selects, scrollbars and dithers are drawn with.
 
 ## What is different
 
-The layout of the tree is Bootstrap's. `scss-ref/` is the untouched 5.3.1
+The layout of the tree is Bootstrap's. `scss-ref/` is the untouched 5.3.9
 Sass for comparison, `scss/` is this fork.
 
- * `scss/_variables.scss` and `scss/_utilities.scss` are generated from
-   `scss-ref/` by `build/setvars.py` and `build/setutils.py`, so that every
-   stock variable keeps existing. Edit the overrides in those scripts and run
-   `npm run bootstra-vars`.
+ * `scss/_variables.scss` and `scss/_utilities.scss` keep every stock
+   variable and utility, with the 386 values on top. They are updated like
+   the rest of `scss/`: to move to a new Bootstrap release, keep the old
+   `scss-ref/` aside, put the new release's Sass in `scss-ref/` and run
+   `npm run bootstra-merge -- <old scss-ref> scss-ref scss`. It is a
+   three-way merge (`../scripts/merge-bootstrap.sh`) that refuses to run if
+   `scss/` has uncommitted changes and leaves conflicts marked for review.
  * The grid primitives are `$space-width` (8px, one column), `$line-height`
    (14px, one row) and `$fp` (where the font lives). Spacing utilities put
    x on the column grid and y on the row grid.

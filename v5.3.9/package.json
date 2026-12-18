@@ -41,7 +41,7 @@
   "scripts": {
     "start": "npm-run-all --parallel watch docs-serve",
     "bootstra": "mkdir -p dist/fonts dist/js && python3 build/icon-gen.py ../fonts/Px437_IBM_EGA8.otf dist/fonts && cp ../fonts/Px437_IBM_EGA8.otf dist/fonts/ && cp js/dos.js dist/js/bootstrap-386.js",
-    "bootstra-vars": "python3 build/setvars.py && python3 build/setutils.py",
+    "bootstra-merge": "bash ../scripts/merge-bootstrap.sh",
     "bundlewatch": "bundlewatch --config .bundlewatch.config.json",
     "css": "npm-run-all css-compile css-prefix css-rtl css-minify bootstra",
     "css-compile": "sass --style expanded --source-map --embed-sources --no-error-css --quiet-deps scss/:dist/css/",
